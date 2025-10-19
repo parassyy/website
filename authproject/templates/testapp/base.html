@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" integrity="sha384-xOolHFLEh07PJGoPkLv1IbcEPTNtaed2xpHsD9ESMhqIYd0nLMwNLD69Npy4HI+N" crossorigin="anonymous">
+
+</head>
+<body>
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+      <div class="container">
+        <a class="navbar-brand" href="/">PARASEXAMS</a>
+        <ul class="navbar-nav mr-auto">
+          <li class="nav-item active">
+            <a class="nav-link" href="/">Home <span class="sr-only"></span></a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/java/">Java Exams</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/python/">Python Exams</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/aptitude/">Aptitude Exams</a>
+          </li>
+        </ul>
+        <ul class="navbar-nav ml-auto">
+            <li class="nav-item">
+             <a class="nav-link" href="/signup/">Signup</a>
+            </li>
+            {% if user.is_authenticated %}
+             <li class="nav-item">
+              <form action="{% url 'logout' %}" method="post" style="display:inline;">
+                {% csrf_token %}
+                <button type="submit" class="nav-link btn btn-success" style="padding:0; color:inherit;">Logout</button>
+
+              </form>
+               </li>
+            {% else %}
+               <li class="nav-item">
+                 <a class="nav-link" href="/accounts/login">Login</a>
+                  </li>
+                      {% endif %}
+            </ul>
+      </div>
+    </nav>
+      {% block body_block %}
+      {% endblock %}
+</body>
+</html>
